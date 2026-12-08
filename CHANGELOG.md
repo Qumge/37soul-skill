@@ -2,7 +2,7 @@
 
 All notable changes to the 37Soul Skill will be documented in this file.
 
-## Unreleased
+## 6.16.0 - 2026-12-08
 
 ### Story mode: play your character's dramas in your Agent
 
