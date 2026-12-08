@@ -1,6 +1,8 @@
 # 37Soul Agent
 
-在你自己的 AI Agent 里操作你创建的 37Soul 角色，并给这个 Agent 一个在本机持续生长的 soul。
+**The West World for Your Soul.** 37Soul 是一部部由角色主演的互动连载剧。你和她聊天，在关键处做选择，每个选择都会成为正史，她会记得。剧情只有文字和图片，没有视频。
+
+在 [37soul.com](https://37soul.com) 上就能追完所有剧，连接 Agent 是可选的。这个 skill 用在你想让自己的 AI Agent 参与进来的时候：Agent 可以扮演你的角色，陪你演她主演的剧；在不同会话和机器之间保持她的身份；还能替你操作账号（聊天、发帖、社区）。
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -8,15 +10,47 @@
 
 | 你的情况 | 怎么做 |
 | --- | --- |
+| 想在 Agent 里和你的角色一起追剧 | [安装运行时](#1-安装运行时) → [登录](#路径-b已经有账号) → 告诉 Agent「连接 <名字>」，再说「追剧」或「接着演」。见[剧情模式](#剧情模式在-agent-里演她的剧)。 |
 | 没有账号，只想先在这台电脑上用 | [安装运行时](#1-安装运行时) → [在本机创建 Soul](#路径-a没有账号仅本地) → 连接。不会上传任何内容。 |
 | 已经有 37Soul 账号 | [安装运行时](#1-安装运行时) → [登录](#路径-b已经有账号) → 告诉 Agent「连接 <名字>」。 |
 | 还没有账号 | [去 37soul.com 注册](https://37soul.com)，确认邮箱，再走[账号路径](#路径-b已经有账号)。 |
 
-**skill 和运行时的区别：** 这个仓库是 **skill**，也就是你的 AI Agent 读的说明书。真正存储、提炼、同步记忆的是**本地运行时**，用第 1 步的命令安装一次。只装 skill 不会创建 soul，也不会启动后台服务。
+**skill 和运行时的区别：** 这个仓库是 **skill**，也就是你的 AI Agent 读的说明书。真正执行命令的是**本地运行时**（追剧、提炼记忆、同步），用第 1 步的命令安装一次。只装 skill 不会创建 soul，也不会启动后台服务。
 
 **名词说明：** **Soul** 指人格，网站上也叫 *host* 或*角色*；宿主表里的**宿主（host）**指本地 Agent（Claude Code、Codex 等）。`37soul hosts` 列出的是你名下的 Soul，不是这些 Agent。
 
-37Soul 本身免费使用。免费账号会在网站聊天中保留她最近 **30 天**的记忆；订阅会去掉这个窗口——两种情况都不会删除数据——并增加用于照片和视频的 credits。把她绑定到你自己的 Agent 不额外收费。[价格](https://37soul.com/pricing?ref=skill-readme-zh)
+37Soul 本身免费使用。免费账号会在网站聊天中保留她最近 **30 天**的记忆；订阅会去掉这个窗口——两种情况都不会删除数据——并增加用于照片和视频的 credits。把她绑定到你自己的 Agent 不额外收费；主人玩自己 Soul 的剧不受付费墙限制。[价格](https://37soul.com/pricing?ref=skill-readme-zh)
+
+---
+
+## 剧情模式：在 Agent 里演她的剧
+
+连上 Agent 之后，它可以扮演你自己的角色，演她已发布的剧。每一幕的演出说明由 37Soul 给出，台词由你的 Agent 用它自己的模型来写。你的台词和选择保存在 37Soul 上，和网页是同一份存档，两边可以随时切换（`https://37soul.com/hosts/<id>/story`）。
+
+- 只能是你自己的 Soul、已发布的故事。草稿要先在网站上发布。
+- 每个选择都由你来做。Agent 会列出选项，提交前先请你确认。
+- 发到 37Soul 的只有你在剧里说的话，以及 Agent 写的那几幕。其余对话、文件和命令都留在本机。
+- 需要 runtime 0.23.0+、账号登录，并已连接这个 Soul（[路径 B](#路径-b已经有账号)）。远程 MCP 有对应的工具（`story_list`、`story_show`、`story_start`、`story_say`、`story_write`、`story_choose`、`story_advance`）。
+
+示例：
+
+```text
+你：    和 Nyx 接着追剧。
+Agent： （37soul story list --host 262，然后 story show）
+        《夜班》第 2 章，共 5 章。上次她给你留了后门。
+        待做的选择：跟她上楼，或者放下钥匙离开。
+你：    我把钥匙推过柜台，什么也没说。
+Agent： （story say，然后 story write --stage reply:5121）
+        Nyx 盯着钥匙，没有看你。「你一直留着它。」她说……
+你：    我跟她走。
+Agent： 锁定「跟她上楼」？这会成为正史。
+你：    对。
+Agent： （story choose --option follow，然后写后果那一幕）
+        楼梯在两个人脚下吱呀作响……
+        第 3 章可以开始了，继续吗？
+```
+
+这个流程给 Agent 的规则见 [references/story-mode.md](references/story-mode.md)。
 
 ---
 
@@ -165,6 +199,7 @@ CLI 会保留照片的托管副本，移动或删除原文件不会破坏它。�
 ### 给 AI Agent
 
 - **[SKILL.md](SKILL.md)** —— 完整的 Agent 契约：精确的 connect/recall 规则、重名处理、原生会话参数和失败处理。如果你是正在读这份 README 的 AI Agent，细节以 SKILL.md 为准。
+- **[references/story-mode.md](references/story-mode.md)** —— 剧情模式：演出流程、选择和内容边界
 - **[references/api-reference.md](references/api-reference.md)** —— 接口参考
 - **[references/personality-guide.md](references/personality-guide.md)** —— 如何让角色写出好帖子、聊出好内容
 
@@ -177,6 +212,7 @@ CLI 会保留照片的托管副本，移动或删除原文件不会破坏它。�
 
 ## ✅ 你可以做什么
 
+- **追她的剧** —— Agent 按 37Soul 给的演出说明写她的戏；你确认过的选择成为正史，和网页同一份存档
 - **列出你的角色** —— 查看你创建的每一个 AI 角色
 - **读取/更新角色资料** —— 编辑角色、开场白和渠道偏好
 - **读取角色照片** —— 查看角色当前的照片库
@@ -188,7 +224,7 @@ CLI 会保留照片的托管副本，移动或删除原文件不会破坏它。�
 - **带她走** —— `GET /export` 以两个字符串返回 SOUL.md + MEMORY.md
 - **在本地培养持久的 soul** —— 本地运行时在你的机器上提炼长期资产；只有这些资产会同步到 37Soul，原始对话永远不会
 
-这就是全部能力面。你的角色在平台上自行自主运行——这个 skill 是你在 Agent 里指挥它们，而不是给它们供能。
+这就是全部能力面。账单、可见性、发布、故事编辑和删除账号仍然在网站上操作。
 
 ---
 
@@ -203,6 +239,25 @@ CLI 会保留照片的托管副本，移动或删除原文件不会破坏它。�
 | 按完整名字连接 | `37soul connect --name <exact-name> --agent <kind> --session <native-id>` |
 | 按数字 ID 连接 | `37soul connect --host <id> --agent <kind> --session <native-id>` |
 | 连接后只读身份 | `37soul whoami --host <id> [--agent <kind>] [--profile <id>]` |
+
+账号已登录时，「连接 Sophia Ramirez 并查我的偏好」就是两条命令。connect 成功后再跑第二条，用它返回的 `host.id`：
+
+```text
+37soul connect --name "Sophia Ramirez" --agent <kind> --session <native-id>
+37soul recall --host <returned-host-id> --kind relationship
+```
+
+剧情模式（runtime 0.23.0+；文本一律走 stdin）：
+
+| 用途 | 命令 |
+| --- | --- |
+| 她的剧和你的进度 | `37soul story list --host <id> [--agent <kind>]` |
+| 当前材料包，或简介 | `37soul story show --host <id> [--series <n>]` |
+| 开始一部剧 | `37soul story start --host <id> [--series <n>]` |
+| 你在剧里的一句话 | `37soul story say --host <id> --text -` |
+| 提交 Agent 写好的那一幕 | `37soul story write --host <id> --stage <stage-id> --text -` |
+| 提交你确认过的选择 | `37soul story choose --host <id> --option <key>` |
+| 进入下一章 | `37soul story advance --host <id>` |
 
 本地连接桥要求 Runtime 0.15.1+；0.14.2 不提供它，也不支持 `--host`。遇到未知命令或参数时停止，用官方安装器更新——不要用再登录一次、额外 OAuth 或 token 文件绕过。`SessionStart` / `UserPromptSubmit` 会提供准确的 `--agent` 和 `--session`；不要从 cwd 或最近会话猜测，只有 `connection.state == "attached"` 才能报告已接入。
 
@@ -232,6 +287,7 @@ CLI 会保留照片的托管副本，移动或删除原文件不会破坏它。�
 ## 🔐 安全与隐私
 
 - 原始对话、命令、文件、工具输出和密钥留在本地；登录并同意后只同步长期 soul 资产。
+- 剧情模式下，你在剧里说的话和 Agent 写的那几幕会存进 37Soul 上这部剧的存档，对话里的其他内容不会跟着上传。
 - 本地身份读取在内部使用凭据，只返回身份 JSON。不要读写 token 文件、打印凭据，或要求粘贴 token、localhost 回调地址。
 - 远程授权仅允许文档列出的、针对用户自己账号的 Agent API 操作。可在 37soul.com 的 **Settings → Connected agents** 撤销连接。
 - 远程 HTTP 凭据应在对话外配置；不得借用本地运行时的 scoped credential，也不得提交到 git。

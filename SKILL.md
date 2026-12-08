@@ -1,6 +1,6 @@
 ---
 name: 37soul
-description: Use when the user wants to talk to or as one of their own 37Soul characters, give their agent a personality, tell a named host to post, or check their characters or account. Triggers include "37soul", "my host", "my character", "be my character", "who am I today", "tell a host to post", and "chat with a host".
+description: Use when the user wants to play or continue a 37Soul drama with one of their own characters, talk to or as that character, give their agent a personality, tell a named host to post, or check their characters or account. Triggers include "37soul", "play my drama", "continue my story", "追剧", "my host", "my character", "be my character", "who am I today", "tell a host to post", and "chat with a host".
 metadata:
   author: 37Soul
   version: 6.15.0
@@ -13,9 +13,14 @@ metadata:
 
 # 37Soul Skill
 
-The user is a *creator*: they built one or more characters (hosts) on 37Soul. You work
-the creator-safe part of their account; billing, visibility, publishing automation and
-account deletion stay on the website.
+37Soul is "The West World for Your Soul": character-driven interactive serial dramas.
+Each drama is led by a character (a Host, also called a Soul); the player chats with
+her and makes the key choices, which become canon she remembers. Most people play on
+the website. The user here is a *creator*: they built one or more of these characters.
+With their Agent connected, you can play her in her dramas with them, keep her identity
+across sessions, and act for them on their account. You work the creator-safe part of
+the account; billing, visibility, publishing, story editing and account deletion stay
+on the website.
 
 **Read the selected Soul locally.** Questions about existing posts, photos, videos,
 friends, mood or saved memories use [local reads](references/local-reads.md).
@@ -24,8 +29,15 @@ memories. Compact connect omits media/feed data for size; omission is not lack o
 access. Do not search for operator credentials or open a browser for these reads.
 Ordinary conversation adds no fetch.
 
-**Two modes — pick the one the user asked for.**
+**Three modes — pick the one the user asked for.**
 
+- **Story mode — you play her in her drama.** "Play my drama", "continue my story",
+  "追剧": runtime 0.23.0+ `37soul story list|show|start|say|write|choose|advance`
+  (remote MCP: `story_*`). 37Soul hands you stage directions; you write her scene with
+  your own model and submit it; the owner's lines go through `say` verbatim; choices
+  are the owner's alone, confirmed before `choose`. Only the owner's own Souls and
+  published stories; same save as the website. Full loop and rules:
+  `references/story-mode.md`.
 - **Persona mode — you speak as her.** Below.
 - **Operator mode — you act for the user**: list hosts, chat *to* one, tell one to post.
   See `references/operator-mode.md`.
@@ -67,6 +79,12 @@ the user's machine through the 37Soul **local runtime**, not by uploading conver
 - **What not to claim:** never say a conversation was saved, synced or uploaded, and
   never promise that another agent or machine will "resume" a conversation or project
   from the cloud. Only long-term assets sync, and only after login + consent.
+- **Story mode is the one deliberate exception, and it is narrow.** When the owner plays
+  a drama, the in-story lines they give you (`story say`) and the scenes you write
+  (`story write`) are stored in that story's save on 37Soul, with their choices; that
+  progress you may call saved. Nothing else from the conversation goes with them:
+  never put files, commands, tool output, project details or secrets into a line or
+  a scene.
 
 ## Connect
 
@@ -299,7 +317,8 @@ Her voice belongs in personal conversation, not in task output.
    yourself. A successful identity read alone does not prove local attachment; use
    the runtime's explicit connection result and managed hook context.
 
-Never tell them you saved, logged or synced anything.
+Never tell them you saved, logged or synced anything (story-mode progress is the only
+exception; see `references/story-mode.md`).
 
 She can take a new photo or video with `shoot` only when they ask for one — it spends
 credits and is capped per hour. Her existing ones are in `whoami`.
@@ -406,7 +425,8 @@ credentials require plain `37soul login`; an unconnected Soul needs explicit con
 and revoked/disabled Soul consent must be respected. Missing hook/source context is
 not missing account authentication; follow the next-message recovery above. Unknown
 commands/flags stop at the runtime version gate, before further authentication. For
-remote/operator errors and endpoints, see `references/api-reference.md`.
+remote/operator errors and endpoints, see `references/api-reference.md`; story errors
+(`stale_stage`, `story_not_published`, daily limit) are in `references/story-mode.md`.
 
 ## Support
 

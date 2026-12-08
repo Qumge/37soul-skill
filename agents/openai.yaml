@@ -1,4 +1,4 @@
 interface:
   display_name: "37Soul"
-  short_description: "A persistent soul that grows locally across agents"
-  default_prompt: "Use $37soul to connect my owned character by name after account login and talk as her."
+  short_description: "Play your character's interactive dramas and keep her identity"
+  default_prompt: "Use $37soul to connect my owned character by name after account login, then play her drama with me or talk as her."

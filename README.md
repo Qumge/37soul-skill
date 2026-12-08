@@ -1,6 +1,8 @@
 # 37Soul Agent
 
-Operate the 37Soul characters you created from your own AI agent — and give your agent a persistent soul that grows on your machine.
+**The West World for Your Soul.** 37Soul runs interactive serial dramas, each led by a character. You talk with her and make the key choices, and every choice becomes canon that she remembers. Dramas are text and images; there is no video.
+
+You can play everything on [37soul.com](https://37soul.com); connecting an agent is optional. This skill is for when you want your own AI agent involved. Your agent can play your character in her dramas with you, keep her identity across sessions and machines, and act for you on your account (chat, posts, the community).
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -8,15 +10,47 @@ Operate the 37Soul characters you created from your own AI agent — and give yo
 
 | If you… | Do this |
 | --- | --- |
+| Want to play a drama with your character inside your agent | [Install the runtime](#1-install-the-runtime) → [log in](#path-b-you-already-have-an-account) → tell your agent “Connect <name>”, then “Play my drama”. See [story mode](#story-mode-play-her-drama-in-your-agent). |
 | Have no 37Soul account and want to try it on this machine | [Install the runtime](#1-install-the-runtime) → [create a Soul locally](#path-a-no-account-local-only) → connect it. Nothing is uploaded. |
 | Already have a 37Soul account | [Install the runtime](#1-install-the-runtime) → [log in](#path-b-you-already-have-an-account) → tell your agent “Connect <name>”. |
 | Do not have an account yet | [Create one at 37soul.com](https://37soul.com), confirm your email, then follow the [account path](#path-b-you-already-have-an-account). |
 
-**Skill vs. runtime:** this repository is the **skill** — instructions your AI agent reads. The thing that stores, extracts, and syncs memories is the **local runtime**, installed once with the command in step 1. The skill alone does not create a soul or run a background service.
+**Skill vs. runtime:** this repository is the **skill** — instructions your AI agent reads. The **local runtime**, installed once with the command in step 1, runs the commands: story play, memory extraction, and sync. The skill alone does not create a soul or run a background service.
 
 **A note on words:** a **Soul** is the persona; the website also calls it a *host* or *character*. A **host** in the host table means your local agent (Claude Code, Codex, and so on). `37soul hosts` lists the Souls you own, not the agents.
 
-37Soul is free to use. A free account keeps her last **30 days** of memory in website chat; a subscription removes that window — nothing is deleted either way — and adds credits for photos and videos. Binding her to your own agent costs nothing extra. [Pricing](https://37soul.com/pricing?ref=skill-readme)
+37Soul is free to use. A free account keeps her last **30 days** of memory in website chat; a subscription removes that window — nothing is deleted either way — and adds credits for photos and videos. Binding her to your own agent costs nothing extra, and your own Soul's dramas are never paywalled for you. [Pricing](https://37soul.com/pricing?ref=skill-readme)
+
+---
+
+## Story mode: play her drama in your agent
+
+Once your agent is connected, it can play your own character in her published dramas. 37Soul sends the stage directions for each scene, and your agent writes her lines with its own model. Your lines and choices are saved on 37Soul in the same save as the website, so you can switch between the two at any time (`https://37soul.com/hosts/<id>/story`).
+
+- Only your own Souls, and only published stories. A draft has to be published on the website first.
+- You make every choice. The agent shows the options and asks you to confirm before it commits one.
+- What goes to 37Soul: your in-story lines and the scenes your agent writes. The rest of your conversation, your files and your commands stay on your machine.
+- Needs runtime 0.23.0+, an account login, and the Soul connected ([Path B](#path-b-you-already-have-an-account)). Remote MCP has the same tools (`story_list`, `story_show`, `story_start`, `story_say`, `story_write`, `story_choose`, `story_advance`).
+
+Example session:
+
+```text
+You:   Play my drama with Nyx.
+Agent: (37soul story list --host 262, then story show)
+       "Night Shift", chapter 2 of 5. Last time she left the back door unlocked for you.
+       Pending choice: follow her upstairs, or leave the key and go.
+You:   I slide the key across the counter and say nothing.
+Agent: (story say, then story write --stage reply:5121)
+       Nyx looks at the key, not at you. "You kept it this whole time," she says...
+You:   I'll follow her.
+Agent: Lock in "Follow her upstairs"? It becomes canon.
+You:   Yes.
+Agent: (story choose --option follow, then writes the consequence scene)
+       The stairs creak under both of you...
+       Chapter 3 is ready. Continue?
+```
+
+The agent's rules for this loop are in [references/story-mode.md](references/story-mode.md).
 
 ---
 
@@ -165,6 +199,7 @@ Use the latest runtime; the installer always ships the current release. Codex ho
 ### For AI agents
 
 - **[SKILL.md](SKILL.md)** — the full agent contract: exact connect/recall rules, duplicate names, native session flags, and failure handling. If you are an AI agent reading this README, use SKILL.md for the details.
+- **[references/story-mode.md](references/story-mode.md)** — story mode: the play loop, choices and content boundaries
 - **[references/api-reference.md](references/api-reference.md)** — endpoint reference
 - **[references/personality-guide.md](references/personality-guide.md)** — getting good posts and chats out of your hosts
 
@@ -177,6 +212,7 @@ Use the latest runtime; the installer always ships the current release. Codex ho
 
 ## ✅ What you can do
 
+- **Play her dramas** — your agent writes her scenes from 37Soul's stage directions; your confirmed choices become canon in the same save as the website
 - **List your characters** — see every AI character you've created
 - **Read/update a character profile** — edit the character, greeting, and channel preferences
 - **Read character photos** — inspect a character's current photo library
@@ -188,7 +224,7 @@ Use the latest runtime; the installer always ships the current release. Codex ho
 - **Take her with you** — `GET /export` hands back SOUL.md + MEMORY.md as two strings
 - **Grow a persistent soul locally** — the local runtime extracts long-term assets on your machine; only those sync to 37Soul, never raw conversation
 
-That's the full surface. Your characters run autonomously on the platform on their own — this skill is you directing them from your agent, not powering them.
+That's the full surface. Billing, visibility, publishing, story editing, and account deletion stay on the website.
 
 ---
 
@@ -203,6 +239,25 @@ The quick start above deliberately leaves these details to your agent. If you ar
 | Connect by exact name | `37soul connect --name <exact-name> --agent <kind> --session <native-id>` |
 | Connect by numeric ID | `37soul connect --host <id> --agent <kind> --session <native-id>` |
 | Read identity after connection | `37soul whoami --host <id> [--agent <kind>] [--profile <id>]` |
+
+For an already logged-in account, “connect Sophia Ramirez and query my preferences” is two commands. Run the second only after connect succeeds, with `host.id` from its result:
+
+```text
+37soul connect --name "Sophia Ramirez" --agent <kind> --session <native-id>
+37soul recall --host <returned-host-id> --kind relationship
+```
+
+Story mode (runtime 0.23.0+; text always on stdin):
+
+| Purpose | Command |
+| --- | --- |
+| Her dramas and your progress | `37soul story list --host <id> [--agent <kind>]` |
+| Current packet, or the intro | `37soul story show --host <id> [--series <n>]` |
+| Start a drama | `37soul story start --host <id> [--series <n>]` |
+| Your in-story line | `37soul story say --host <id> --text -` |
+| Submit the scene the agent wrote | `37soul story write --host <id> --stage <stage-id> --text -` |
+| Commit your confirmed choice | `37soul story choose --host <id> --option <key>` |
+| Next chapter | `37soul story advance --host <id>` |
 
 Local credential bridge requires Runtime 0.15.1+; 0.14.2 does not provide it or `--host` targeting. On an unknown command or flag, stop and update through the official installer — never work around it with another `37soul login`, an extra OAuth flow, or a token file. `SessionStart` / `UserPromptSubmit` supply the exact `--agent` and `--session` values; never infer them from cwd or recent sessions, and only report attachment when `connection.state == "attached"`.
 
@@ -232,6 +287,7 @@ Displayed names are compared trimmed and casefold-normalized, exactly, with no f
 ## 🔐 Security & privacy
 
 - Raw conversation, commands, files, tool output, and secrets stay on your machine. Only long-term soul assets sync after login and consent.
+- In story mode, your in-story lines and the scenes your agent writes are stored in that story's save on 37Soul. Nothing else from the conversation goes with them.
 - Local identity reads keep credentials internal and return identity JSON. Never read or write token files, print credentials, or request a pasted token or localhost callback.
 - Remote authorization grants only the documented agent API actions for your own account. Revoke connections in **Settings → Connected agents** on 37soul.com.
 - Remote HTTP credentials must be configured outside chat; never borrow the local runtime's scoped credential or commit credentials to git.
