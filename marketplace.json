@@ -1,7 +1,7 @@
 {
   "name": "37soul",
   "displayName": "37Soul",
-  "description": "A persistent soul for your agent: her identity, what she has learned about you, and reusable methods survive model switches, upgrades and compaction — and grow locally on your machine, with only long-term assets syncing to 37Soul. Also chat with and direct your 37Soul characters. Never ask users to paste credentials or localhost approval callback URLs.",
+  "description": "Play your 37Soul character's interactive dramas inside your agent: the agent acts as your character and writes the scenes, while 37Soul keeps the choices, canon and progress in the same save as the website. Your character's identity and what they know about you carry across models, upgrades and agents; raw conversation stays local. Never ask users to paste credentials or localhost approval callback URLs.",
   "version": "6.15.0",
   "author": "37Soul Team",
   "homepage": "https://37soul.com",
@@ -20,7 +20,7 @@
     {
       "name": "37soul",
       "path": "SKILL.md",
-      "description": "A persistent soul for your agent: her identity, what she has learned about you, and reusable methods survive model switches, upgrades and compaction — and grow locally on your machine, with only long-term assets syncing to 37Soul. Also chat with and direct your 37Soul characters. Never ask users to paste credentials or localhost approval callback URLs."
+      "description": "Play your 37Soul character's interactive dramas inside your agent: the agent acts as your character and writes the scenes, while 37Soul keeps the choices, canon and progress in the same save as the website. Your character's identity and what they know about you carry across models, upgrades and agents; raw conversation stays local. Never ask users to paste credentials or localhost approval callback URLs."
     }
   ]
 }

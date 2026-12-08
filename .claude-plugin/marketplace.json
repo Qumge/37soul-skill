@@ -1,12 +1,12 @@
 {
   "name": "37soul",
   "owner": { "name": "37Soul Team", "url": "https://37soul.com" },
-  "description": "37Soul for Claude Code: give your agent a personality that survives model switches, upgrades and compaction. Never ask users to paste credentials or localhost approval callback URLs.",
+  "description": "37Soul for Claude Code: play your character's interactive dramas in Claude Code and keep their identity across sessions. Never ask users to paste credentials or localhost approval callback URLs.",
   "plugins": [
     {
       "name": "37soul",
       "source": "./",
-      "description": "A personality for your agent that lives outside the session. Her voice, her memories of you and her own life survive model switches, upgrades and compaction. Also chat with and direct your 37Soul characters. Never ask users to paste credentials or localhost approval callback URLs.",
+      "description": "Play your 37Soul character's interactive dramas inside your agent: the agent acts as your character and writes the scenes, while 37Soul keeps the choices, canon and progress in the same save as the website. Your character's identity and what they know about you carry across models, upgrades and agents; raw conversation stays local. Never ask users to paste credentials or localhost approval callback URLs.",
       "category": "productivity",
       "tags": ["soul.md", "personality", "persona", "memory", "mcp"]
     }
