@@ -2,6 +2,14 @@
 
 All notable changes to the 37Soul Skill will be documented in this file.
 
+## 6.17.0 - 2026-12-20
+
+### Interactive story creation
+
+- Write two chapters with separate clues, choices and four endings. Validate the script and rehearse all paths without creating player saves.
+- Use the seven `creator_*` tools or `37soul creator` with Runtime 0.24.0 and Skill 6.17.0. Reopen the latest draft before editing.
+- Preview privately and confirm publication on the website. Existing gameplay and saves remain available.
+
 ## 6.16.0 - 2026-12-08
 
 ### Story mode: play your character's dramas in your Agent

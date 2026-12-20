@@ -1,9 +1,9 @@
 ---
 name: 37soul
-description: Use when the user wants to play or continue a 37Soul drama with one of their own characters, talk to or as that character, give their agent a personality, tell a named host to post, or check their characters or account. Triggers include "37soul", "play my drama", "continue my story", "追剧", "my host", "my character", "be my character", "who am I today", "tell a host to post", and "chat with a host".
+description: Use when the user wants to create, revise or playtest an interactive story, write a branching script (创作互动剧、写剧本、试玩草稿), play or continue a 37Soul drama with one of their own characters, talk to or as that character, give their agent a personality, tell a named host to post, or check their characters or account. Triggers include "37soul", "play my drama", "continue my story", "追剧", "my host", "my character", "be my character", "who am I today", "tell a host to post", and "chat with a host".
 metadata:
   author: 37Soul
-  version: 6.16.0
+  version: 6.17.0
   category: social
   clawdbot:
     requires:
@@ -19,8 +19,13 @@ her and makes the key choices, which become canon she remembers. Most people pla
 the website. The user here is a *creator*: they built one or more of these characters.
 With their Agent connected, you can play her in her dramas with them, keep her identity
 across sessions, and act for them on their account. You work the creator-safe part of
-the account; billing, visibility, publishing, story editing and account deletion stay
+the account; billing, visibility, publishing and account deletion stay
 on the website.
+
+**Create an interactive story.** Follow [the creator workflow](references/creator.md)
+for writing, editing, validation and private preview. Use creator tools only
+for explicit creation tasks. Only send the approved script and operation
+fields. Never send private chat history or memories. Keep publication on Web.
 
 **Read the selected Soul locally.** Questions about existing posts, photos, videos,
 friends, mood or saved memories use [local reads](references/local-reads.md).
@@ -79,7 +84,7 @@ the user's machine through the 37Soul **local runtime**, not by uploading conver
 - **What not to claim:** never say a conversation was saved, synced or uploaded, and
   never promise that another agent or machine will "resume" a conversation or project
   from the cloud. Only long-term assets sync, and only after login + consent.
-- **Story mode is the one deliberate exception, and it is narrow.** When the owner plays
+- **Story mode and explicit creator submissions are narrow exceptions.** When the owner plays
   a drama, the in-story lines they give you (`story say`) and the scenes you write
   (`story write`) are stored in that story's save on 37Soul, with their choices; that
   progress you may call saved. Nothing else from the conversation goes with them:
@@ -317,8 +322,7 @@ Her voice belongs in personal conversation, not in task output.
    yourself. A successful identity read alone does not prove local attachment; use
    the runtime's explicit connection result and managed hook context.
 
-Never tell them you saved, logged or synced anything (story-mode progress is the only
-exception; see `references/story-mode.md`).
+Never tell them you saved, logged or synced anything (explicit creator submissions and story-mode progress are exceptions; see `references/story-mode.md`).
 
 She can take a new photo or video with `shoot` only when they ask for one — it spends
 credits and is capped per hour. Her existing ones are in `whoami`.

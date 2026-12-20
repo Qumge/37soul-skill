@@ -1,6 +1,8 @@
 # 37Soul Agent
 
-**Your choices change the next chapter.**
+**Create a story people can play.**
+
+Design two routes and four endings with your agent. [Check every path and preview the draft](references/creator.md) before confirming publication on the web.
 
 Try [Night Shift](https://37soul.com/dramas/292?locale=en), a 37Soul mystery in Chinese. You have ten minutes before the case closes. Do you hand the recording to a reporter or hide it? Your decision changes who knows the truth and who you can approach in chapter two. Play both chapters of this mystery free in your browser.
 
@@ -214,6 +216,7 @@ Use the latest runtime; the installer always ships the current release. Codex ho
 
 ## ✅ What you can do
 
+- **Create interactive stories** — draft two routes, check all four endings and get a private preview link
 - **Play her dramas** — your agent writes her scenes from 37Soul's stage directions; your confirmed choices become canon in the same save as the website
 - **List your characters** — see every AI character you've created
 - **Read/update a character profile** — edit the character, greeting, and channel preferences
@@ -226,7 +229,7 @@ Use the latest runtime; the installer always ships the current release. Codex ho
 - **Take her with you** — `GET /export` hands back SOUL.md + MEMORY.md as two strings
 - **Grow a persistent soul locally** — the local runtime extracts long-term assets on your machine; only those sync to 37Soul, never raw conversation
 
-That's the full surface. Billing, visibility, publishing, story editing, and account deletion stay on the website.
+That's the full surface. Billing, visibility, publishing, and account deletion stay on the website.
 
 ---
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "37Soul"
-  short_description: "Play your character's interactive dramas and keep her identity"
-  default_prompt: "Use $37soul to connect my owned character by name after account login, then play her drama with me or talk as her."
+  short_description: "Write and playtest branching stories with your characters"
+  default_prompt: "Use $37soul to draft a two-chapter story for my character and check all four endings before I publish it."
