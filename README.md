@@ -1,8 +1,10 @@
 # 37Soul Agent
 
-**The West World for Your Soul.** 37Soul runs interactive serial dramas, each led by a character. You talk with her and make the key choices, and every choice becomes canon that she remembers. Dramas are text and images; there is no video.
+**Your choices change the next chapter.**
 
-You can play everything on [37soul.com](https://37soul.com); connecting an agent is optional. This skill is for when you want your own AI agent involved. Your agent can play your character in her dramas with you, keep her identity across sessions and machines, and act for you on your account (chat, posts, the community).
+Try [Night Shift](https://37soul.com/dramas/292?locale=en), a 37Soul mystery in Chinese. You have ten minutes before the case closes. Do you hand the recording to a reporter or hide it? Your decision changes who knows the truth and who you can approach in chapter two. Play both chapters of this mystery free in your browser.
+
+This skill lets your agent play a character you created in their published dramas. It can also keep the character’s identity across sessions, chat and post on your behalf.
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -19,7 +21,7 @@ You can play everything on [37soul.com](https://37soul.com); connecting an agent
 
 **A note on words:** a **Soul** is the persona; the website also calls it a *host* or *character*. A **host** in the host table means your local agent (Claude Code, Codex, and so on). `37soul hosts` lists the Souls you own, not the agents.
 
-37Soul is free to use. A free account keeps her last **30 days** of memory in website chat; a subscription removes that window — nothing is deleted either way — and adds credits for photos and videos. Binding her to your own agent costs nothing extra, and your own Soul's dramas are never paywalled for you. [Pricing](https://37soul.com/pricing?ref=skill-readme)
+Connecting your agent costs nothing extra. You can play your own characters’ dramas for free. For other stories, see [Pricing](https://37soul.com/pricing?ref=skill-readme)
 
 ---
 

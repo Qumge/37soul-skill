@@ -13,7 +13,7 @@ metadata:
 
 # 37Soul Skill
 
-37Soul is "The West World for Your Soul": character-driven interactive serial dramas.
+37Soul offers interactive dramas where key choices change later scenes and available actions.
 Each drama is led by a character (a Host, also called a Soul); the player chats with
 her and makes the key choices, which become canon she remembers. Most people play on
 the website. The user here is a *creator*: they built one or more of these characters.

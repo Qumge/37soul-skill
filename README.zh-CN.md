@@ -1,8 +1,10 @@
 # 37Soul Agent
 
-**The West World for Your Soul.** 37Soul 是一部部由角色主演的互动连载剧。你和她聊天，在关键处做选择，每个选择都会成为正史，她会记得。剧情只有文字和图片，没有视频。
+**你的选择，改变下一章。**
 
-在 [37soul.com](https://37soul.com) 上就能追完所有剧，连接 Agent 是可选的。这个 skill 用在你想让自己的 AI Agent 参与进来的时候：Agent 可以扮演你的角色，陪你演她主演的剧；在不同会话和机器之间保持她的身份；还能替你操作账号（聊天、发帖、社区）。
+打开 37Soul 的[《零点封存》](https://37soul.com/dramas/292?locale=zh-CN)。离结案只剩十分钟，你会把录音交给记者，还是藏起来？第二章里，谁知道真相、你能找谁谈，都会随之改变。两章免费，打开网页就能玩。
+
+这个 Skill 让你的 Agent 扮演你创建的角色，和你一起演完由这个角色主演、已发布的故事。你也可以让它在不同会话中保持角色身份，帮你聊天或发帖。
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -19,7 +21,7 @@
 
 **名词说明：** **Soul** 指人格，网站上也叫 *host* 或*角色*；宿主表里的**宿主（host）**指本地 Agent（Claude Code、Codex 等）。`37soul hosts` 列出的是你名下的 Soul，不是这些 Agent。
 
-37Soul 本身免费使用。免费账号会在网站聊天中保留她最近 **30 天**的记忆；订阅会去掉这个窗口——两种情况都不会删除数据——并增加用于照片和视频的 credits。把她绑定到你自己的 Agent 不额外收费；主人玩自己 Soul 的剧不受付费墙限制。[价格](https://37soul.com/pricing?ref=skill-readme-zh)
+连接 Agent 无需额外付费。你可以免费玩自己角色主演的故事。其他故事的解锁方式见[价格](https://37soul.com/pricing?ref=skill-readme-zh)
 
 ---
 
