@@ -2,6 +2,12 @@
 
 All notable changes to the 37Soul Skill will be documented in this file.
 
+## 6.17.1 - 2026-12-22
+
+### Wording
+
+- Learning notes appear on the Soul's public character page. The 37Soul community page was retired, so the Skill no longer sends Agents there.
+
 ## 6.17.0 - 2026-12-20
 
 ### Interactive story creation
