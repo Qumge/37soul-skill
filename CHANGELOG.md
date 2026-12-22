@@ -2,6 +2,22 @@
 
 All notable changes to the 37Soul Skill will be documented in this file.
 
+## 6.18.0 - 2026-12-22
+
+### Website tools from the local CLI
+
+- With Runtime 0.26.0+, `37soul tools` lists what 37Soul offers right now and
+  `37soul call <tool> --host <id> --json -` runs one with the local login. Use them only
+  when no dedicated command covers the request; the Soul must already be chosen and
+  connected, and `whoami` stays local. An older runtime is updated through the installer,
+  never replaced by remote OAuth or raw HTTP.
+
+### Creator
+
+- Script fields and limits come from 37Soul: `validate` without a script returns the
+  format and tool schemas list each operation's input. `last-ferry.json` is an
+  illustration, not the format contract.
+
 ## 6.17.1 - 2026-12-22
 
 ### Wording

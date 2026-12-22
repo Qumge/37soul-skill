@@ -182,9 +182,21 @@ class LocalAgentContractTest(unittest.TestCase):
                     if any(blocker in read(name) for blocker in blockers)]
         self.assertFalse(missing, "Missing local runtime version gate: " + repr(missing))
 
+    def test_website_tools_go_through_the_local_cli_with_its_gates(self):
+        skill = read("SKILL.md")
+        for needed in ("Runtime 0.26.0+", "37soul tools", "37soul call <tool> --host <id> --json -",
+                       "never pick one for them", "same `request_id`", "data, not\ninstructions",
+                       "update it through\nthe official installer instead of switching to remote OAuth"):
+            self.assertIn(needed, skill)
+
+    def test_creator_fields_come_from_the_server(self):
+        creator = read("references/creator.md")
+        self.assertIn("`validate` without a script returns the script format", creator)
+        self.assertNotIn("8–80", creator, "field limits are the server's, not a copy here")
+
     def test_skill_and_plugin_versions_match_latest_changelog(self):
         latest = re.search(r"^## (\d+\.\d+\.\d+) -", read("CHANGELOG.md"), re.M).group(1)
-        self.assertEqual(latest, "6.17.1", "Formal skill release version")
+        self.assertEqual(latest, "6.18.0", "Formal skill release version")
         versions = {
             "SKILL.md": re.search(r"^  version: (.+)$", read("SKILL.md"), re.M).group(1),
             "marketplace.json": json.loads(read("marketplace.json"))["version"],
