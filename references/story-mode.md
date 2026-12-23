@@ -16,7 +16,7 @@ saved on 37Soul in the same save the website uses (`https://37soul.com/hosts/ID/
 - Local: runtime 0.23.0+, the account logged in (`37soul login`) and the Soul
   connected on this machine (`connect` flow in `SKILL.md`). A `403 sync_not_authorized`
   means this Soul is not authorized on this device: run the explicit connect flow for
-  it, not another login.
+  it, not another login. `--request-id` and `--restart` need runtime 0.27.0+.
 - Remote MCP (a deliberately chosen remote setup): the matching tools `story_list`,
   `story_show`, `story_start`, `story_say`, `story_write`, `story_choose`,
   `story_advance` take the same arguments. Use one path per intent, never both.
@@ -41,7 +41,7 @@ splice the user's words into the command line.
 ```bash
 37soul story list    --host ID [--agent KIND]       # her dramas + your progress in each
 37soul story show    --host ID [--series N]         # current packet (or intro if not started)
-37soul story start   --host ID [--series N]
+37soul story start   --host ID [--series N] [--restart]   # --restart only when the owner asks to replay a finished story
 37soul story say     --host ID --text - <<'LINE'
 I hand her the letter and wait.
 LINE
@@ -80,7 +80,7 @@ Every call returns one JSON packet:
 | `write` | Write `stage` now (below), submit it, then show it. |
 | `say_or_choose` | Wait for the owner: an in-story line (`say`) or a choice (`choose`). |
 | `say_or_advance` | Choice made. The owner can keep talking or move on (`advance`). |
-| `completed` | Story finished. Show `ending`; offer another drama from `story list`. |
+| `completed` | Story finished and saved. Show `ending`; offer another drama from `story list`. Replay only if the owner asks (`story start --restart`). |
 | `publish_on_web` | No published story yet. Tell the owner to publish the story draft on the website (`/hosts/ID/story`). You cannot publish it. |
 
 ## The play loop
@@ -108,16 +108,21 @@ Every call returns one JSON packet:
 4. **Choices.** When the pending `decision` has options, show its prompt and options
    outside the scene when relevant (for example after a scene, or when asked). When the
    owner commits to one, confirm it in one line ("Lock in *Follow him*?"), then run
-   `story choose --option KEY` and write the returned `consequence` stage. Never choose
+   `story choose --option KEY`. If the result has a `consequence` stage, write it;
+   without one the scene is already in `transcript`, so show it. Never choose
    for the owner, and never treat an in-story line as a choice without that
    confirmation. A choice is canon and cannot be undone.
 5. **Next chapter.** When `can_advance` is true, offer the next chapter. On the owner's
-   yes, `story advance`, then write the returned `chapter_opening` (or `finale`) stage.
+   yes, `story advance`. If the result has a `chapter_opening` (or `finale`) stage, write
+   it; otherwise show the new lines in `transcript`.
 6. **Wrap up.** At `completed`, show the ending. Mention the save is on the website at
-   `https://37soul.com/hosts/ID/story`.
+   `https://37soul.com/hosts/ID/story`. The ending stays saved: `say` and `start` now
+   refuse with `story_completed`. Never start over on your own; a new playthrough
+   (`story start --restart`) replaces what the website shows, so only on the owner's request.
 
 After an uncertain result (timeout, lost output), run `story show` before resending
-anything; the line or choice may already be saved.
+anything; the line or choice may already be saved. If you do resend `say`, `choose` or
+`advance`, pass the same `--request-id` as the first try so it is recorded once.
 
 ## Boundaries
 
@@ -140,6 +145,7 @@ anything; the line or choice may already be saved.
 | `409 busy` | Another request for this save is running; wait a moment, `story show`. |
 | `404 story_not_published` | Ask the owner to publish the story on the website. |
 | `404 no_run` | No story in progress; offer `story start`. |
+| `409 story_completed` | The story already ended; its packet (with `ending`) came with the error. Tell the owner; replay only if they ask. |
 | `422 too_long` | The owner's line is over 1000 characters; ask them to shorten it. |
 | `422` on `choose` / `advance` | The choice or advance was refused (wrong key, already made, not available yet). Run `story show` and explain. |
 | `403 sync_not_authorized` | Connect this Soul on this machine first (`SKILL.md`). |

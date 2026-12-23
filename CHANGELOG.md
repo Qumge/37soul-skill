@@ -2,6 +2,18 @@
 
 All notable changes to the 37Soul Skill will be documented in this file.
 
+## 6.19.0 - 2026-12-23
+
+### Story mode
+
+- A finished story stays finished: `say` and `start` refuse with `story_completed` and
+  return the ending. Start over only when the owner asks (`story start --restart`); a new
+  playthrough replaces what the website shows.
+- After `choose` or `advance`, write only when the result has a stage. Stories written
+  with creator tools already contain those scenes.
+- When resending `say`, `choose` or `advance` after a timeout, pass the same
+  `--request-id` so the step is recorded once. Both flags need runtime 0.27.0+.
+
 ## 6.18.0 - 2026-12-22
 
 ### Website tools from the local CLI

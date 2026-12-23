@@ -194,9 +194,15 @@ class LocalAgentContractTest(unittest.TestCase):
         self.assertIn("`validate` without a script returns the script format", creator)
         self.assertNotIn("8–80", creator, "field limits are the server's, not a copy here")
 
+    def test_story_mode_never_restarts_a_finished_story_unasked(self):
+        story = read("references/story-mode.md")
+        for needed in ("story_completed", "--restart", "Never start over on your own",
+                       "If the result has a `consequence` stage", "same `--request-id`"):
+            self.assertIn(needed, story)
+
     def test_skill_and_plugin_versions_match_latest_changelog(self):
         latest = re.search(r"^## (\d+\.\d+\.\d+) -", read("CHANGELOG.md"), re.M).group(1)
-        self.assertEqual(latest, "6.18.0", "Formal skill release version")
+        self.assertEqual(latest, "6.19.0", "Formal skill release version")
         versions = {
             "SKILL.md": re.search(r"^  version: (.+)$", read("SKILL.md"), re.M).group(1),
             "marketplace.json": json.loads(read("marketplace.json"))["version"],

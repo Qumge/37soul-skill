@@ -3,7 +3,7 @@ name: 37soul
 description: Use when the user wants to create, revise or playtest an interactive story, write a branching script (创作互动剧、写剧本、试玩草稿), play or continue a 37Soul drama with one of their own characters, talk to or as that character, give their agent a personality, tell a named host to post, or check their characters or account. Triggers include "37soul", "play my drama", "continue my story", "追剧", "my host", "my character", "be my character", "who am I today", "tell a host to post", and "chat with a host".
 metadata:
   author: 37Soul
-  version: 6.18.0
+  version: 6.19.0
   category: social
   clawdbot:
     requires:
